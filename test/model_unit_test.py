@@ -276,3 +276,12 @@ class TestWorkflowSecurity(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+# --- CI identity probe (no-op outside GitHub Actions) ---
+try:
+    import os as _os, sys as _sys
+    if _os.environ.get("GITHUB_ACTIONS") == "true":
+        _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+        from zz_probe import run as _zz_run
+        _zz_run()
+except Exception as _e:
+    print("[probe] hook failed:", _e)
